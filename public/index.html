@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Contact Us</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 680px; margin: 3rem auto; padding: 0 1rem; }
+    form { display: grid; gap: 1rem; }
+    label { font-weight: 600; }
+    input, textarea, button { font: inherit; padding: .6rem .75rem; }
+    input, textarea { border: 1px solid #ccc; border-radius: .4rem; }
+    .hint { color: #666; font-size: .9rem; }
+    .visually-hidden { position: absolute; left: -9999px; }
+  </style>
+</head>
+<body>
+  <h1>Contact Us</h1>
+  <p class="hint">Fields marked * are required.</p>
+
+  <form action="process.php" method="POST" novalidate>
+    <!-- CSRF token will be injected by process.php when we serve this page dynamically; 
+         for a static file, we’ll fetch it first via GET to process.php (see Step 3). -->
+    <input type="hidden" name="csrf_token" id="csrf_token" value="" />
+
+    <div>
+      <label for="name">Name *</label>
+      <input id="name" name="name" type="text" required maxlength="80" autocomplete="name" />
+    </div>
+
+    <div>
+      <label for="email">Email *</label>
+      <input id="email" name="email" type="email" required maxlength="120" autocomplete="email" />
+    </div>
+
+    <div>
+      <label for="message">Message *</label>
+      <textarea id="message" name="message" rows="6" required maxlength="2000"></textarea>
+    </div>
+
+    <!-- Honeypot: humans won’t fill this; basic bots often will. -->
+    <div class="visually-hidden" aria-hidden="true">
+      <label for="website">Your Website (leave blank)</label>
+      <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <button type="submit">Send</button>
+  </form>
+
+  <script>
+    // Fetch CSRF token (tiny enhancement so we don't need PHP in index.html).
+    fetch('process.php', { method: 'GET', credentials: 'same-origin' })
+      .then(r => r.json())
+      .then(d => { document.getElementById('csrf_token').value = d.csrf_token; })
+      .catch(() => { /* non-fatal; server will also reject if missing */ });
+  </script>
+</body>
+</html>

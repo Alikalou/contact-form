@@ -1,0 +1,7 @@
+# Ignore storage output
+/storage/*
+!storage/.gitkeep
+
+# Ignore system files
+.DS_Store
+Thumbs.db
